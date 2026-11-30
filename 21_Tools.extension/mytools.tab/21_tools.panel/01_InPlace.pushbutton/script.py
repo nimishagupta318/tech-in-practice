@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 __title__   = "01 - InPlace Hunter"
-__doc__     = """Version = 1.0
+__doc__     = """Version = 1.3
 Date    = 26.11.2026
 ________________________________________________________________
 Description:
@@ -19,10 +19,10 @@ Author: Nimisha"""
 #IMPORTS
 # --------------------------------------------------------------
 #autodesk
-from Autodesk.Revit.DB import FilteredElementCollector, FamilyInstance
+from Autodesk.Revit.DB import FilteredElementCollector, FamilyInstance, ElementId
 
 #pyRevit
-from pyrevit import script, revit
+from pyrevit import script, revit, forms
 
 #.NET imports
 import clr
@@ -36,21 +36,42 @@ uidoc  = __revit__.ActiveUIDocument          # __revit__ is internal variable in
 app    = __revit__.Application
 output = script.get_output()                 # pyRevit Output Menu
 
+#FUNCTIONS
+#-------------------------------------------
+def get_in_place_elements():
+    """ Function to get all FamilyInstance Elements and filter In-Place Elements """
+    #1️⃣ Get All Elements
+    elements = FilteredElementCollector(doc).OfClass(FamilyInstance).ToElements()
+    
+    #2️⃣ Find In-Place Elements
+    in_place_elems = []
+    for elem in elements:
+        #🚨Try/Except to handle Elements without Types/Families
+        try:
+            elem_type_id = elem.GetTypeId()             # Get Type Id (Universal)
+
+            if elem_type_id == ElementId.InvalidElementId:
+                continue
+
+            elem_type    = doc.GetElement(elem_type_id) # Convert ElementId to Element
+            elem_family  = elem_type.Family             # Get Family
+            if elem_family.IsInPlace:                # Check IsInPlace Property
+                # print('InPlace Element:', elem.Id)
+                in_place_elems.append(elem)
+        except:
+            pass
+    return in_place_elems
+
+
 #MAIN
 #-------------------------------------------
 
-# 1️⃣ Collect all family instances
-elements = FilteredElementCollector(doc).OfClass(FamilyInstance).ToElements()
+# 1️⃣+ 2️⃣ Filter In-Place families
+in_place_elems = get_in_place_elements()
 
-# 2️⃣ Filter In-Place families
-in_place_elems = []
-for elem in elements:
-    elem_type_id = elem.GetTypeId()             # Get Type Id (Universal)
-    elem_type    = doc.GetElement(elem_type_id) # Convert ElementId to Element
-    elem_family  = elem_type.Family             # Get Family
-    if elem_family.IsInPlace:                # Check IsInPlace Property
-        # print('InPlace Element:', elem.Id)
-        in_place_elems.append(elem)
+#🚨Check if Inplace in the project
+if not in_place_elems:
+    forms.alert('No In-place Elements in the project. Great Job!!!', exitscript=True) #pyRevit ignores everything after this
 
 # 3️⃣ Interactive report
 output.print_md('## In-Place Element Report:')
