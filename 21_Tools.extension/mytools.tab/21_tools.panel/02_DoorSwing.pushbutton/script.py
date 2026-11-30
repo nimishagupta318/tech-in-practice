@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-__title__   = "01 - Door Swing"
-__doc__     = """Version = 1.0
+__title__   = "02 - Door Swing"
+__doc__     = """Version = 1.1
 Date    = 30.11.2026
 ________________________________________________________________
 Description:
@@ -18,7 +18,7 @@ Author: Nimisha"""
 #IMPORTS
 # --------------------------------------------------------------
 #autodesk
-from Autodesk.Revit.DB import *
+from Autodesk.Revit.DB import BuiltInCategory, FilteredElementCollector, Transaction, ElementId, BuiltInParameter, Document
 
 #pyRevit
 from pyrevit import script, revit, forms
@@ -39,20 +39,24 @@ output = script.get_output()                 # pyRevit Output Menu
 #-------------------------------------------
 #PROOF OF CONCEPT
 
-#0️⃣ Pick Single Object
-from Autodesk.Revit.UI.Selection import ObjectType
-ref  = uidoc.Selection.PickObject(ObjectType.Element)
-door = doc.GetElement(ref)
+#1️⃣ GET ALL DOORS
+cat = BuiltInCategory.OST_Doors
+all_doors = FilteredElementCollector(doc).OfCategory(cat).WhereElementIsNotElementType().ToElements()
 
-#2️⃣ FIND DOOR SWING (.MIRRORED)
-print(door.Mirrored)
-value = 'Mirrored' if door.Mirrored else 'Regular'
-
-#3️⃣ WRITE TO ANOTHER PARAMETER
-# Get Built-In Parameter
-param = door.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)
 #🔓 Use Transaction To Allow Changes In The Project.
 t = Transaction(doc, 'ChangeName')
 t.Start()   #🔓
-param.Set(value)    
+
+for door in all_doors:
+    #2️⃣ FIND DOOR SWING (.MIRRORED)
+    value = 'Mirrored' if door.Mirrored else 'Regular'
+
+    if door.GroupId == ElementId.InvalidElementId:
+
+        #3️⃣ WRITE TO ANOTHER PARAMETER
+        # Get Built-In Parameter
+        param = door.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)
+        param.Set(value)
+        
+    
 t.Commit()  #🔒 Confirm Changes
