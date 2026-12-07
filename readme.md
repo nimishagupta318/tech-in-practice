@@ -7,9 +7,7 @@ This repository documents practical tools, technical experiments and reusable wo
 ### **Areas of exploration**
 - Revit automation using Python and pyRevit.
 - Revit API development.
-- BIM workflows and model intelligence.
-- Data extraction and analysis.
-- Computational design and workflow automation.
+- BIM workflows.
 
 ### **Philosophy**
 Technology is most valuable when applied to real problems. This repository focuses on practical implementation, technical exploration and solutions that improve how architectural projects are designed, coordinated and delivered.
