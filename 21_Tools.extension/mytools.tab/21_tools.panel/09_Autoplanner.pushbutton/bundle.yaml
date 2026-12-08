@@ -1,0 +1,8 @@
+title: Rename Views
+
+tooltip: Renames selected Revit views using
+  a consistent naming convention.
+
+author: Your Name
+
+context: doc-project

@@ -1,0 +1,116 @@
+# -*- coding: utf-8 -*-
+__title__   = "06 - 3DIsolationTrap"
+__doc__     = """Version = 1.0
+Date    = 06.12.2026
+________________________________________________________________
+Description:
+Use this to start a new button
+________________________________________________________________
+How-To:
+1. Copy to folder
+2. rename
+________________________________________________________________
+Author: Nimisha"""
+
+#IMPORTS
+# --------------------------------------------------------------
+import datetime
+
+#autodesk
+from Autodesk.Revit.DB import *
+
+#pyRevit
+from pyrevit import script, revit, forms
+
+#.NET imports
+import clr
+clr.AddReference('System')
+from System.Collections.Generic import List
+
+#VARIABLES
+#-------------------------------------------
+doc    = __revit__.ActiveUIDocument.Document #type:Document
+uidoc  = __revit__.ActiveUIDocument          # __revit__ is internal variable in pyRevit
+app    = __revit__.Application
+output = script.get_output()                 # pyRevit Output Menu
+
+view3d_type_id = doc.GetDefaultElementTypeId(ElementTypeGroup.ViewType3D)
+all_groups = FilteredElementCollector(doc).OfClass(Group).ToElements()
+
+#FUNCTIONS
+#-------------------------------------------
+def create_new_3d_view(isolate_ids):
+        #⚠️ Single View
+        new_view = View3D.CreateIsometric(doc, view3d_type_id)
+        
+        #Convert python list to .NET List!
+        list_isolate_ids = List[ElementId](isolate_ids)
+        
+        #Isolate elements
+        new_view.IsolateElementsTemporary(list_isolate_ids)
+        new_view.ConvertTemporaryHideIsolateToPermanent()
+
+        return new_view
+
+#MAIN
+#-------------------------------------------
+#1️⃣ Get all groups
+all_group_types = FilteredElementCollector(doc).OfClass(GroupType)
+dict_group_types = {Element.Name.GetValue(g) :g for g in all_group_types}
+
+#🚨 Ensure Group Types
+if not dict_group_types:
+        forms.alert("No groups in the project. Try again", exitscript=True)
+
+#2️⃣ User Input: Select groups
+sel_group_type_names = forms.SelectFromList.show(dict_group_types.keys(), button_name='Select Group Types', title= 'Select Groups to Isolate', multiselect=True)
+
+#🚨 Ensure UI Selection
+if not sel_group_type_names:
+        forms.alert("No groups selected. Select groups and try again!", exitscript=True)
+
+#create list of selected group type names
+sel_group_types = [dict_group_types[g_name] for g_name in sel_group_type_names]
+#get all group instances of selected types
+group_type_names = [Element.Name.GetValue(g) for g in sel_group_types]
+
+#🔓 allow changes with Revit API
+t = Transaction(doc, '3D Isolation Trap')
+t.Start()     #🔓 Allow Changes
+
+#3️⃣-4️⃣ Create and Isolate Single View/Multiple Views
+new_views = []
+view_mode = forms.alert("Would you like Single / Multiple views?", 
+                        title = 'Select View Mode',
+                        options=["Single View (all groups)", "Multiple Views (each)",])
+
+if view_mode == "Single View (all groups)":
+        # Get and filter Group Instances
+        all_groups_to_isolate = [g for g in all_groups if g.Name in group_type_names]
+        #Get Group Elements
+        keep_ids = [el_id for group in all_groups_to_isolate for el_id in group.GetMemberIds()]
+        new_view = create_new_3d_view(keep_ids)
+        new_views.append(new_view)
+
+elif view_mode == "Multiple Views (each)":
+        for group_name in group_type_names:
+                # Get and filter Group Instances
+                all_groups_to_isolate = [g for g in all_groups if g.Name == group_name]
+                el_isolate_ids = [el_id for g in all_groups_to_isolate for el_id in g.GetMemberIds()]
+
+                #create new views
+                new_view = create_new_3d_view(el_isolate_ids)
+                new_view.Name = group_name + datetime.datetime.now().strftime(" (%y%m%d_%H%M%S)")
+                new_views.append(new_view)
+
+t.Commit()
+
+#5️⃣Summary Report
+output.print_md("## New 3D Views Report")
+output.print_md("- **Mode:** {}".format(view_mode))
+output.print_md("- **Created Views:** {}".format(len(new_views)))
+
+for v in new_views:
+        link = output.linkify(v.Id, v.Name)
+        print(link)
+#---------------------------------------------------------------------------
