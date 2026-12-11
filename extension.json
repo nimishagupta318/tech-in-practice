@@ -1,0 +1,8 @@
+{
+    "type": "extension",
+    "name": "Revit Automation Toolkit",
+    "description": "Python-based automation tools for Autodesk Revit.",
+    "author": "Nimisha",
+    "url": "https://github.com/nimishagupta318/tech-in-practice",
+    "dependencies": []
+}
