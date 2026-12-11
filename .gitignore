@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+
+# Revit project files
+*.rvt
+*.rfa
+*.rte
+*.0001.rvt
+
+# CAD and coordination files
+*.nwc
+*.nwd
+*.ifc
+
+# Development environments
+.venv/
+venv/
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+
+# Build outputs
+bin/
+obj/
+dist/
+build/
