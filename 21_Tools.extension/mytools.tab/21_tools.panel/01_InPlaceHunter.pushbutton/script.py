@@ -1,20 +1,4 @@
 # -*- coding: utf-8 -*-
-__title__   = "01 - InPlace Hunter"
-__doc__     = """Version = 1.3
-Date    = 30.11.2026
-________________________________________________________________
-Description:
-Finds all In-Place Families in your Revit model and shows them in a simple, clickable list.
-Use this tool to quickly locate, review, and clean up in-place elements without searching manually.
-
-________________________________________________________________
-How-To:
-1. Click In-Place Hunter in the pyRevit panel.
-2. A report will appear listing all in-place elements.
-3. Click any item in the list to zoom to that element in the model.
-4. Review, clean up, or update the element as needed.
-________________________________________________________________
-Author: Nimisha"""
 
 #IMPORTS
 # --------------------------------------------------------------

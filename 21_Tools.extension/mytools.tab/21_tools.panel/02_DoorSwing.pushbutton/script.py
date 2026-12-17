@@ -1,26 +1,4 @@
 # -*- coding: utf-8 -*-
-__title__   = "02 - Door Swing"
-__doc__     = """Version = 1.2
-Date    = 03.12.2026
-________________________________________________________________
-Description:
-This tool checks the swing orientation of all doors in the project. 
-For each door it records:
-- Hand:     Flipped left/right compared to the original family?
-- Facing:   Flipped in/out compared to the original family?
-- Mirrored: Is the door geometry a mirror image of the family?
-The result is written into the Comments parameter of each door.
-Note: doors inside groups are skipped, and existing Comments are overwritten.
-________________________________________________________________
-How-To:
-1. Open your Revit project.
-2. Click Door Swing in the pyRevit panel.
-3. The tool scans all doors in the model.
-4. Each door's Hand, Facing and Mirrored state is written into Comments.
-5. A summary report shows how many doors were updated.
-________________________________________________________________
-Author: Nimisha"""
-
 #IMPORTS
 # --------------------------------------------------------------
 #autodesk

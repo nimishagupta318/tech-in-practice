@@ -1,27 +1,4 @@
 # -*- coding: utf-8 -*-
-__title__   = "03 - Name Swapper"
-__doc__     = """Version = 1.0
-Date    = 03.12.2026
-________________________________________________________________
-Batch rename selected Revit views using custom naming rules.
-Add a prefix or suffix, find and replace specific text within
-existing view names, and apply the changes across multiple
-views in a single operation.
-
-The tool automatically removes invalid characters and handles
-duplicate view names to maintain valid Revit naming conventions.
-
-________________________________________________________________
-How-To:
-1. Select the views you want to rename.
-2. Enter an optional prefix and suffix.
-3. Specify the text to find and its replacement.
-4. Click Select to apply the naming rules.
-5. Review the updated view names in the output window.
-
-________________________________________________________________
-Author: Nimisha"""
-
 #IMPORTS
 # --------------------------------------------------------------
 #autodesk
@@ -95,7 +72,8 @@ try:
 
         #Only Find/Replace if the user typed something in Find
         if FIND:
-            new_name = PREFIX + new_name + SUFFIX
+            new_name = PREFIX + new_name + SUFFIX            # ❌ prefix/suffix added twice, no replace
+            new_name = new_name.replace(FIND, REPLACE)       # ✅
         
         # Add prefix and suffix (always)
         new_name = PREFIX + new_name + SUFFIX   

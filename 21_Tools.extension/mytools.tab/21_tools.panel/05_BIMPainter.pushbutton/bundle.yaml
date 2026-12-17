@@ -1,8 +1,26 @@
-title: Rename Views
+title: 05 - BIMPainter
 
-tooltip: Renames selected Revit views using
-  a consistent naming convention.
+tooltip: |
+  Applies color-based graphic overrides to walls in the active view by grouping them based on a selected property (e.g., wall type).
+  Generates a legend in the pyRevit output showing color mapping, element counts, and selection links for each group.
+  ________________________________________________________________
+  Version = 1.0
+  Date    = 17.12.2026
+  ________________________________________________________________
+  How-To:
+  1. Open a supported view: (Floor Plan, Section, Elevation, 3D, etc.)
+  2. Run the tool from pyRevit.
+  3. The script will:
+  - Collect all visible walls in the active view
+  - Group them by Wall Type Name (modifiable in code)
+  - Apply unique color overrides per group
+  4. Review results:
+  - Walls are visually color-coded in the view
+  - A legend appears in the pyRevit output panel
+  5. Use the legend:
+  - Click "Select All" to isolate specific wall groups
+  - Identify inconsistencies or duplicates
 
-author: Your Name
+author: Nimisha
 
 context: doc-project
