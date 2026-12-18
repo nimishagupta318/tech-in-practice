@@ -1,0 +1,21 @@
+title: 06 - 3D Isolation Trap
+
+tooltip: |
+  Creates 3D views that isolate the groups you select, so you can review each group on its own.
+  Choose one view for all the selected groups, or one view per group. The first new view opens automatically,
+  and the report shows how many views, groups and elements were created.
+  
+  Version = 1.1
+  Date    = 18.12.2026
+  
+  How-To:
+  1. Open the project in any view.
+  2. Run the tool from the pyRevit panel.
+  3. Select the group types to isolate, then click Select Group Types.
+  4. Choose Single View (all groups) or Multiple Views (each).
+  5. The new 3D view opens automatically.
+  6. Review the report in the output window. Click a view name to open it.
+
+author: Nimisha
+
+context: doc-project

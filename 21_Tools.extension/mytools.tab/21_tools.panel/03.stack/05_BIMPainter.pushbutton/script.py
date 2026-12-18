@@ -50,7 +50,7 @@ for el in walls:
 
 # 🚨Ensure Elements
 if not dict_values:
-    forms.alert("Couldn't find any walls in this view. Please another view!", exitscript=True)
+    forms.alert("Couldn't find any walls in this view. Please try another view", exitscript=True)
 
 #3️⃣ Prepare library of colors
 pastel_colors = [
@@ -107,7 +107,7 @@ pastel_colors = [
 ]
 
 #🔓 Allow Changes with Revit API
-t = Transaction(doc, 'BIMpressionist Painter')
+t = Transaction(doc, 'BIMPainter - Color Walls')
 t.Start()   #🔓 Allow Changes
 
 try:
@@ -124,17 +124,14 @@ try:
         #4️⃣ Graphic override settings
         override_settings = OverrideGraphicSettings()
 
-        #⚙️ Create overridesteeings
-        override_settings = OverrideGraphicSettings()
-
         #⚙️ SURFACE FOREGROUND (PATTERN + COLOR)
         override_settings.SetSurfaceForegroundPatternId(solid_pattern.Id)
         override_settings.SetSurfaceForegroundPatternColor(color)
 
-        #⚙️ CUT FOREGROUND ( PATTERN + COLOR)
+        #⚙️ CUT FOREGROUND (PATTERN + COLOR)
         override_settings.SetCutForegroundPatternId(solid_pattern.Id)
         override_settings.SetCutForegroundPatternColor(color)
-        
+
         #5️⃣🎨 Override Element Graphics
         for wall in list_walls:
             #🚨 Ensure element can be overridden
@@ -142,7 +139,6 @@ try:
                 active_view.SetElementOverrides(wall.Id, override_settings)
             else:
                 print('Element ({}) cannot be overridden. Verify and report to developer.'.format(wall.Id))
-            
         
         #6️⃣ Prepare legend report
         r, g, b = color.Red, color.Green, color.Blue
@@ -161,13 +157,10 @@ except Exception as e:
     t.RollBack()  # ↩️ Undo everything if something goes wrong
     forms.alert('Something went wrong. No colors were applied.\n\n{}'.format(e), exitscript=True)
 
+# --- Output ---
+output.print_md("**Wall Color Legend (View: {})** ".format(active_view.Name))
 
-    # --- Output ---
-    output.print_md("**Wall Color Legend (View: {})** ".format(active_view.Name))
-
-    # Print legend report
-    if table_data:
-        output.print_table(table_data=table_data, columns=['Color', 'Name', 'Amount', 'Select All'])
-
-
+# Print legend report
+if table_data:
+    output.print_table(table_data=table_data, columns=['Color', 'Name', 'Amount', 'Select All'])
 #---------------------------------------------------------------------------

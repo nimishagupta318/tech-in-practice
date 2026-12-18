@@ -1,20 +1,4 @@
 # -*- coding: utf-8 -*-
-__title__   = "00 - Template"
-__doc__     = """Version = 1.3
-Date    = 30.11.2026
-________________________________________________________________
-Description:
-Scans selected views for untagged Door elements and generates
-a clickable report in the pyRevit output window. Each view
-section lists missing-tag counts and links directly to the
-offending elements - so you can't ignore them.
-________________________________________________________________
-How-To:
-1. Run the script - a view selector dialog will appear.
-2. Select one or more Floor Plan, Ceiling Plan, Section, or Elevation views to audit.
-3. Review the output report - each untagged door is a clickable link that navigates to the element in Revit.
-________________________________________________________________
-Author: Nimisha"""
 
 #IMPORTS
 # --------------------------------------------------------------

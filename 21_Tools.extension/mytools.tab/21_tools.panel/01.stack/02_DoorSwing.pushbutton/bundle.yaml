@@ -11,7 +11,7 @@ tooltip: |
   
   Version = 1.2
   Date    = 03.12.2026
-  ________________________________________________________________
+  
   How-To:
   1. Open your Revit project.
   2. Click Door Swing in the pyRevit panel.

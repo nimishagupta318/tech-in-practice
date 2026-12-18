@@ -1,0 +1,19 @@
+title: 07 - TaglessShamelist
+
+tooltip: |
+  Scans selected views for untagged Door elements and generates
+  a clickable report in the pyRevit output window. Each view
+  section lists missing-tag counts and links directly to the
+  offending elements - so you can't ignore them.
+
+  Version = 1.0
+  Date    = 30.11.2026
+  ________________________________________________________________
+  How-To:
+  1. Run the script - a view selector dialog will appear.
+  2. Select one or more Floor Plan, Ceiling Plan, Section, or Elevation views to audit.
+  3. Review the output report - each untagged door is a clickable link that navigates to the element in Revit.
+
+author: Nimisha
+
+context: doc-project

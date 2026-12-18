@@ -1,20 +1,4 @@
 # -*- coding: utf-8 -*-
-__title__   = "08 - Warning Snitch"
-__doc__     = """Version = 1.0
-Date    = 18.12.2026
-________________________________________________________________
-Description:
-Collects all Revit model warnings, groups them by type, and prints an interactive report table in the pyRevit output panel.
-Each row shows the warning description, clickable element links, element count, affected categories, and associated levels.
-________________________________________________________________
-How-To:
-1. Run the tool — it reads all active warnings from the current document.
-2. Select one or more warning types from the list dialog.
-3. Review the generated report table in the pyRevit output panel.
-4. Click the element links in the "Select" column to highlight the offending elements directly in the Revit canvas.
-________________________________________________________________
-Author: Nimisha"""
-
 #IMPORTS
 # --------------------------------------------------------------
 #autodesk

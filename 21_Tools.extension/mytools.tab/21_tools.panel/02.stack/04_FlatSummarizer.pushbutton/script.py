@@ -25,8 +25,8 @@ GROUP_PARAMS   = ['Building', 'Flat']     # Rooms with the same values = one apa
 TYPE_PARAM     = 'Occupancy'              # Parameter that says what kind of room it is
 
 SUM_RULES = {                             # Room type ➡️ parameter for the total area
-    'living':  '[Sum m²] - Living',       # (output parameters must be Area type)
-    'balcony': '[Sum m²] - Balcony',
+    'living':  'Sum m² - Living',       # (output parameters must be Area type)
+    'balcony': 'Sum m² - Balcony',
 }
 
 COUNT_PARAM    = 'RoomCount'              # Parameter for the room count (Text or Integer)
